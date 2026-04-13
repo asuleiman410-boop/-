@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رفع العلم</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  direction: rtl;
+  background: #f4f4f4;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+.pole {
+  width: 10px;
+  height: 300px;
+  background: black;
+  margin: auto;
+  position: relative;
+}
+
+.flag {
+  width: 120px;
+  position: absolute;
+  bottom: 0;
+  left: -55px;
+  transition: 0.5s;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🇯🇴 رفع العلم حسب المشاركات</h2>
+
+<p>مدرسة أم ورقة الأنصارية الأساسية للبنات – لجنة النهوض الوطني</p>
+
+<p>عدد المشاركات: <span id="count">0</span></p>
+
+<div class="pole">
+  <img id="flag" class="flag" src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Jordan.svg">
+</div>
+
+<button onclick="add()">إضافة مشاركة</button>
+
+</div>
+
+<script>
+let count = 0;
+
+function add() {
+  count++;
+  document.getElementById("count").innerText = count;
+
+  let flag = document.getElementById("flag");
+  flag.style.bottom = (count * 10) + "px";
+}
+</script>
+
+</body>
+</html>
